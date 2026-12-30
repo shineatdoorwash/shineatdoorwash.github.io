@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1257e0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%20width%3D%2248%22%20height%3D%2248%22%20role%3D%22img%22%20aria-label%3D%22ShineAtDoor%20logo%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%231257e0%22/%3E%3Cg%20transform%3D%22translate%282%20-3%29%20scale%28.92%29%22%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M25%2050v-8q1-4%207-5l4-1%206-7q2-2%204-2h6q3%200%205%202l4%207q3%201%203%205v9z%22/%3E%3Cpath%20fill%3D%22%231257e0%22%20d%3D%22M40%2036l5-5h3v5zM50%2031h3l3%205h-6z%22/%3E%3Cg%20fill%3D%22%230c1b3a%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%3E%3Ccircle%20cx%3D%2234%22%20cy%3D%2250%22%20r%3D%225%22/%3E%3Ccircle%20cx%3D%2255%22%20cy%3D%2250%22%20r%3D%225%22/%3E%3C/g%3E%3Cg%20fill%3D%22%23ffc93c%22%3E%3Ccircle%20cx%3D%2211%22%20cy%3D%2228%22%20r%3D%225%22/%3E%3Cpath%20d%3D%22M6%2036q5-4%2010%200l1%2011h-3l-1%209h-3l-.5-8-.5%208H6l-.5-9H5z%22/%3E%3C/g%3E%3Cpath%20d%3D%22M12%2039l8%203%22%20stroke%3D%22%23ffc93c%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M18%2041l8-3%22%20stroke%3D%22%230c1b3a%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M27%2037l12-9M27.5%2038l13-4M27.500%2039.500l11%201%22%20stroke%3D%22%238fd3ff%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-dasharray%3D%224%202.500%22%20fill%3D%22none%22/%3E%3Cg%20fill%3D%22%23fff%22%20stroke%3D%22%238fd3ff%22%20stroke-width%3D%221%22%3E%3Ccircle%20cx%3D%2239%22%20cy%3D%2231%22%20r%3D%223.500%22/%3E%3Ccircle%20cx%3D%2244%22%20cy%3D%2227%22%20r%3D%224%22/%3E%3Ccircle%20cx%3D%2249%22%20cy%3D%2226%22%20r%3D%222.800%22/%3E%3Ccircle%20cx%3D%2237%22%20cy%3D%2236%22%20r%3D%223%22/%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2236%22%20r%3D%222.200%22/%3E%3C/g%3E%3Cpath%20d%3D%22M6%2059h52%22%20stroke%3D%22%238fd3ff%22%20stroke-width%3D%222.500%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3C/svg%3E">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}body{margin:0}[hidden]{display:none!important}</style>
+<title>ShineAtDoor</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="ShineAtDoor: demo mobile app for a monthly doorstep car wash plan, in English. Customers register, pick days and a morning or evening slot, and see wash dates. An admin view manages locations, seats, payments and monthly income.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: phone app column: brand bar, hero, cards, 3-step booking, icon tab bar. */
+:root{--bg:#f3f6fc;--card:#fff;--fg:#0c1b3a;--mut:#5c6b8a;--line:#e2e8f4;--acc:#1257e0;--on:#fff;--soft:#e8f0fe;--sun:#ffc93c;--ok:#137a46;--bad:#c0352b;--hero:linear-gradient(135deg,#0a2a7a,#1669f0)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#081020;--card:#111c33;--fg:#e9eefb;--mut:#98a7c8;--line:#223052;--acc:#6b9dff;--on:#061231;--soft:#182a52;--ok:#66d69c;--bad:#ff8d83;--hero:linear-gradient(135deg,#0a1f5c,#1248b0);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#081020;--card:#111c33;--fg:#e9eefb;--mut:#98a7c8;--line:#223052;--acc:#6b9dff;--on:#061231;--soft:#182a52;--ok:#66d69c;--bad:#ff8d83;--hero:linear-gradient(135deg,#0a1f5c,#1248b0);color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif}
+main{max-width:460px;margin:auto;padding-block:14px 104px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px}
+h1{font-size:24px;line-height:1.2;margin:0;font-weight:800;text-wrap:balance}h2{font-size:16px;margin:0;font-weight:700}p{margin:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:18px}
+.logo{width:36px;height:36px;border-radius:11px;background:var(--hero);display:grid;place-items:center;color:#fff}
+.chip{background:var(--soft);color:var(--acc);border-radius:99px;padding:5px 11px;font-size:12px;font-weight:700}
+.hero{background:var(--hero);color:#fff;border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.hero h1{font-size:28px}.hero svg{width:100%;max-width:280px;align-self:center;height:auto}
+.hero button{background:var(--sun);border-color:var(--sun);color:#1b1500}
+.card{background:var(--card);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 2px 12px #0a1f5c12}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{background:var(--card);border-radius:16px;padding:12px 6px;text-align:center;font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:7px}
+.ic{width:42px;height:42px;border-radius:13px;background:var(--soft);color:var(--acc);display:grid;place-items:center;flex:none}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.line{display:flex;gap:12px;align-items:center}
+.price{font-size:38px;font-weight:800;color:var(--acc)}.mut{color:var(--mut);font-size:13px}
+label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:13px}
+input,select{font:16px "Plus Jakarta Sans",system-ui;padding:13px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);min-width:0}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:1px}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:12px;min-width:0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:12px;font-weight:700;color:var(--mut)}
+.steps span{border-top:4px solid var(--line);padding-top:5px}.steps .on{border-color:var(--acc);color:var(--acc)}
+button{font:700 15px "Plus Jakarta Sans",system-ui;padding:14px;border:1.5px solid var(--acc);border-radius:13px;background:var(--acc);color:var(--on);cursor:pointer}
+button.alt{background:none;color:var(--acc);padding:8px 12px;font-size:13px}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);box-shadow:0 -3px 16px #0a1f5c18;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;border-radius:0;background:none;color:var(--mut);font-size:11px;padding:9px 2px;display:flex;flex-direction:column;align-items:center;gap:3px}nav button[aria-current=page]{color:var(--acc)}
+.sub{display:flex;gap:6px;flex-wrap:wrap}.sub button[aria-pressed=true]{background:var(--acc);color:var(--on)}
+.job{border-top:1px solid var(--line);padding-top:8px;display:flex;flex-direction:column;gap:4px}textarea{font:13px system-ui;width:100%;box-sizing:border-box;background:var(--card);color:var(--fg)}
+.tag{align-self:flex-start;background:#ffffff26;border-radius:99px;padding:4px 12px;font-size:12px;font-weight:700}
+.hero h1{font-size:30px}.deal{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#ffffff1f;border-radius:16px;padding:10px 10px 10px 16px}
+.deal b{font-size:28px;font-weight:800;margin-right:5px}.deal span{font-size:13px}.deal button{padding:13px 22px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);background:var(--card);border-radius:18px;padding:14px 4px;text-align:center;box-shadow:0 2px 12px #0a1f5c12}
+.stats div{display:flex;flex-direction:column}.stats div+div{border-left:1px solid var(--line)}.stats b{font-size:22px;color:var(--acc)}.stats span{font-size:11px;color:var(--mut)}
+.sec{font-size:18px;margin-top:8px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pickday{display:flex;flex-direction:column;gap:9px;align-items:center;background:var(--card);color:var(--fg);border-color:var(--line);padding:14px 6px;min-width:0}
+.pickday>b{font-size:13px}.pickday>span:last-child{font-size:12px;color:var(--acc)}
+.week{display:flex;gap:2px}.week i{font-style:normal;font-size:10px;width:19px;height:22px;border-radius:6px;display:grid;place-items:center;background:var(--soft);color:var(--mut)}.week i.on{background:var(--acc);color:var(--on)}
+.flow{gap:16px}.end{align-items:center;text-align:center}.end h2{font-size:20px}.end button{align-self:stretch}
+.slim{padding:10px 14px;gap:8px}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;background:none;border:0;padding:0;color:var(--fg);text-align:left}
+.head small{display:block;font-size:12px;font-weight:500;color:var(--mut)}button:disabled{opacity:.4;cursor:default}
+.lbl{font-size:13px}.days{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}.days label{position:relative}
+.days input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer}.days span{display:block;text-align:center;padding:11px 0;border:1.5px solid var(--line);border-radius:12px}
+.days input:checked+span{background:var(--acc);border-color:var(--acc);color:var(--on)}.days input:focus-visible+span{outline:3px solid var(--sun)}
+.week.big{gap:4px}.week.big i{flex:1;height:34px;font-size:11px;background:var(--soft);color:var(--acc);font-weight:700}
+.logo{width:48px;height:48px;background:none}.logo svg{display:block}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+const PLANS={vac:{name:"Vacuum Only",price:300,min:16,what:"Inside vacuum only, 12 times a month"},water:{name:"Water Wash",price:500,min:16,what:"Outside water wash"},foam:{name:"Foam Wash",price:800,min:30,what:"Outside water and foam wash"},full:{name:"Foam + Vacuum",price:1200,min:60,what:"Inside and outside: foam wash and vacuum"}};
+Object.assign(PLANS,{bwater:{name:"Water Wash (2-wheeler)",price:200,min:10,two:true,what:"Bike or scooty water wash"},bfoam:{name:"Foam Wash (2-wheeler)",price:350,min:15,two:true,what:"Bike or scooty water and foam wash"}});
+const VEH={car:"Car",bike:"Bike",scooty:"Scooty"};
+const planOpts=two=>Object.entries(PLANS).filter(([k,p])=>!!p.two===two).map(([k,p])=>`<option value="${k}" ${k===chosen?"selected":""}>${p.name}, ₹${p.price}</option>`).join("");
+const plan=u=>PLANS[u.plan]||PLANS.water;
+const SALARY=12000,OTHER=3000;
+const WEEK=[1,2,3,4,5,6,0],DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const OLD={A:[1,3,5],B:[2,4,6]},dayNames=a=>WEEK.filter(d=>a.includes(d)).map(d=>DN[d]).join(", ");
+const SLOTS={M:"Morning",E:"Evening"};
+const API="https://aeofopvjsbhqkqykebxd.supabase.co/rest/v1/rpc/",APIKEY="sb_publishable_XYFb37fvZVS9cdWV4_Pj_A_RvK4K0tq";
+let db={locs:[],used:[],users:[],staff:[],me:null},userToken=null,adminToken=null,busy=false;
+try{userToken=localStorage.getItem("shine-token")}catch(e){}
+const setUser=t=>{userToken=t;try{t?localStorage.setItem("shine-token",t):localStorage.removeItem("shine-token")}catch(e){}};
+async function api(fn,args={}){const r=await fetch(API+fn,{method:"POST",headers:{apikey:APIKEY,"Content-Type":"application/json"},body:JSON.stringify(args)});
+const t=await r.text();if(!r.ok)throw new Error(r.status);return t?JSON.parse(t):null}
+async function refresh(){if(adminToken){const a=await api("admin_state",{p_token:adminToken});
+if(!a.error){db={...a,me:null};unlocked=true;return}adminToken=null;unlocked=false}
+const pub=await api("app_public"),mine=userToken?await api("app_me",{p_token:userToken}):[];
+if(userToken&&!mine.length)setUser(null);
+db={...pub,users:mine,staff:[],me:mine.length?mine[0].phone:null}}
+const offline="Could not connect. Check your internet and try again.";
+async function sync(){try{await refresh();draw()}catch(e){app.innerHTML=`<div class="card"><p>${offline}</p><button data-retry="1">Try again</button></div>`}}
+async function act(a,p){try{const r=await api("admin_action",{p_token:adminToken,p_act:a,p});err=r.error?esc(r.error):""}catch(e){err="Not saved. Please check the values and your internet."}await sync()}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const SLOTMIN=240,mins=list=>list.reduce((a,u)=>a+plan(u).min,0);
+const onDay=(l,d,slot)=>db.used.filter(x=>x.loc===l.id&&x.day===d&&x.slot===slot).reduce((a,x)=>a+x.min,0);
+const left=(l,days,slot,p="water")=>Math.max(0,Math.floor((SLOTMIN*Math.max(1,l.workers)-Math.max(0,...days.map(d=>onDay(l,d,slot))))/PLANS[p].min));
+function nextDates(days,n,from=new Date()){const out=[],d=new Date(from);d.setDate(d.getDate()+1);while(out.length<n){if(days.includes(d.getDay()))out.push(new Date(d));d.setDate(d.getDate()+1)}return out}
+const fmt=d=>d.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"});
+const opts=o=>Object.entries(o).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+const P={home:"M3 11l9-8 9 8M5 10v10h14V10",cal:"M4 6h16v14H4zM4 10h16M8 3v5M16 3v5",user:"M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-5 15-5 16 0",gear:"M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4",car:"M3 16v-4l2-5h14l2 5v4zM3 12h18M7 16v3M17 16v3",drop:"M12 3s6 7 6 11a6 6 0 01-12 0c0-4 6-11 6-11z",pin:"M12 21s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12zM12 11a2 2 0 100-4 2 2 0 000 4z"};
+const icon=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[k]}"/></svg>`;
+const art=`<svg viewBox="0 0 260 110" aria-hidden="true"><g fill="#fff" opacity=".35"><circle cx="30" cy="34" r="9"/><circle cx="50" cy="16" r="5"/><circle cx="226" cy="28" r="12"/><circle cx="207" cy="10" r="4"/></g><path d="M38 82V62q2-8 18-11l28-4 24-20q6-5 15-5h40q10 0 17 7l20 22q22 4 24 16v15z" fill="#fff"/><path d="M95 48l19-15q4-3 9-3h15v18zM146 30h16q6 0 10 4l13 14h-39z" fill="#8fc0ff"/><g fill="#0c1b3a" stroke="#fff" stroke-width="4"><circle cx="78" cy="83" r="17"/><circle cx="185" cy="83" r="17"/></g><path d="M20 103h220" stroke="#ffc93c" stroke-width="4" stroke-linecap="round"/></svg>`;
+const tile=(k,t)=>`<div class="tile"><span class="ic">${icon(k)}</span>${t}</div>`;
+const point=(k,t,d)=>`<div class="line"><span class="ic">${icon(k)}</span><div><b>${t}</b><p class="mut">${d}</p></div></div>`;
+let step=1,tab="plan",msg="";
+const views={
+plan:()=>`<section class="hero"><span class="tag">Doorstep vehicle wash</span><h1>Car, bike or scooty,<br>cleaned at home</h1><p>We come to you 3 days a week.</p>${art}
+<div class="deal"><div><span style="display:block;font-weight:700">Water Wash</span><b>₹${PLANS.water.price}</b><span>a month</span></div><button data-plan="water">Book now</button></div></section>
+<div class="stats"><div><b>3</b><span>washes a week</span></div><div><b>12</b><span>washes a month</span></div></div>
+<h2 class="sec">Choose your wash</h2>
+${Object.entries(PLANS).map(([k,p])=>`${k==="bwater"?`<h2 class="sec">Bike and scooty</h2>`:""}<div class="card"><div class="row"><h2>${p.name}</h2><div><span class="price">₹${p.price}</span><span class="mut"> / month</span></div></div><p class="mut">${p.what}. 3 washes a week.</p><button data-plan="${k}">Choose ${p.name}</button></div>`).join("")}
+<h2 class="sec">Pick your days</h2>
+<div class="card"><div class="week big">${WEEK.map(d=>`<i>${DN[d]}</i>`).join("")}</div><p class="mut">Choose any 3 days that suit you.</p><button data-go="join">Choose my days</button></div>
+<h2 class="sec">How it works</h2>
+<div class="card flow">${point("user","Register","Add your name, address and vehicle")}${point("cal","Pick your days","Choose the set that suits you")}${point("car","Ride clean","We wash it at your doorstep")}</div>
+<h2 class="sec">Why choose us</h2>
+<div class="tiles">${tile("pin","At your doorstep")}${tile("cal","Fixed days")}${tile("drop","Simple monthly price")}</div>
+<h2 class="sec">We serve</h2>
+<div class="card">${db.locs.filter(l=>l.open).map(l=>point("pin",esc(l.name),"Booking open")).join("")||"<p>Booking is closed right now.</p>"}</div>
+<section class="hero end"><h2>Ready for a cleaner ride?</h2><button data-go="join">Book your plan</button></section>`,
+join:()=>`<h1>Book a plan</h1><div class="steps"><span class="on">You</span><span id="s2">Vehicle</span><span id="s3">Schedule</span></div>
+<form class="card" id="reg" novalidate>
+<fieldset data-step="1"><label>Full name<input id="name" required maxlength="40" autocomplete="name"></label>
+<label>Mobile number<input id="phone" inputmode="numeric" required pattern="[6-9][0-9]{9}" title="10 digit mobile number" autocomplete="tel-national"></label>
+<label>Create a 4 digit PIN (for login)<input id="pin" type="password" inputmode="numeric" maxlength="4" required pattern="[0-9]{4}"></label>
+<label>Location<select id="loc">${db.locs.filter(l=>l.open).map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join("")}</select></label>
+<label>Home address<input id="addr" required maxlength="100"></label></fieldset>
+<fieldset data-step="2" hidden><label>Vehicle type<select id="vehicle">${Object.entries(VEH).map(([k,v])=>`<option value="${k}" ${(PLANS[chosen].two?"bike":"car")===k?"selected":""}>${v}</option>`).join("")}</select></label><label>Vehicle model<input id="car" required maxlength="30"></label>
+<label>Vehicle number<input id="num" required maxlength="14" autocapitalize="characters"></label></fieldset>
+<fieldset data-step="3" hidden><label>Wash type<select id="plan">${planOpts(!!PLANS[chosen].two)}</select></label><div><b class="lbl">Choose any 3 days</b><div class="days">${WEEK.map(d=>`<label><input type="checkbox" name="day" value="${d}"><span>${DN[d]}</span></label>`).join("")}</div></div>
+<label>Morning or evening<select id="slot">${opts(SLOTS)}</select></label><p id="seat" aria-live="polite"></p><div class="row"><span>Monthly total</span><b id="total">₹${PLANS[chosen].price}</b></div></fieldset>
+<p class="bad" role="alert">${msg}</p><button id="next">Continue</button><button type="button" class="alt" id="back" hidden>Back</button></form>`,
+me:()=>{const mine=db.users.filter(u=>u.phone===db.me);
+if(!mine.length)return `<h1>Login</h1><form class="card" id="login" novalidate><label>Mobile number<input id="lphone" inputmode="numeric" maxlength="10" autocomplete="tel-national"></label><label>4 digit PIN<input id="lpin" type="password" inputmode="numeric" maxlength="4"></label><p class="bad" role="alert"></p><button>Login</button></form><div class="card"><p>New here?</p><button class="alt" data-go="join">Book a plan</button></div>`;
+return `<div class="row"><h1>Hi, ${esc(mine[0].name)}</h1><button class="alt" data-out="1">Logout</button></div>`+mine.map(u=>{const l=db.locs.find(l=>l.id===u.loc);
+return `<div class="card"><div class="row"><h2>${plan(u).name}, ₹${plan(u).price} / month</h2><span class="${u.paid?"ok":"bad"}">${u.paid?"Payment received":"Payment due"}</span></div>
+<p>${VEH[u.vehicle]||"Car"}, ${esc(u.car)}, ${esc(u.num)}</p><p>${esc(u.addr)}, ${esc(l.name)}</p><p>${dayNames(u.days)}<br>${SLOTS[u.slot]}</p></div>
+<div class="card"><h2>Upcoming washes</h2>${nextDates(u.days,6).map(d=>`<div class="row"><span>${fmt(d)}</span><span class="mut">${SLOTS[u.slot]}</span></div>`).join("")}</div>`}).join("")+`<button class="alt" data-go="join">Add another vehicle</button>`},
+admin:()=>!unlocked?`<h1>Admin</h1><form class="card" id="gate" novalidate><p>Enter the admin password.</p><label>Password<input id="apass" type="password" maxlength="60" autocomplete="current-password"></label><p class="bad" role="alert"></p><button>Unlock</button></form>`:`<div class="row"><h1>Admin</h1><button class="alt" data-lock="1">Lock</button></div><div class="sub">${[["sum","Summary"],["work","Work"],["staff","Staff"],["cust","Customers"]].map(([k,v])=>`<button class="alt" data-sub="${k}" aria-pressed="${sub===k}">${v}</button>`).join("")}</div>`+adm[sub]()
+};
+const DAYS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const SIZE=10;let page=1,shown=null,chosen="water",unlocked=false,edit=null,sub="sum",day=new Date().getDay(),err="";
+const emp=id=>db.staff.find(e=>e.id==id);
+const washesOn=(u,d)=>u.days.includes(d);
+const jobs=(id,d,slot)=>db.users.filter(u=>u.slot===slot&&washesOn(u,d)&&(d===0?u.sun:u.emp)==id);
+const jobRow=u=>`<div class="job"><b>${esc(u.num)}</b> ${VEH[u.vehicle]||"Car"}, ${esc(u.car)} <span class="chip">${plan(u).name}</span><p class="mut">${esc(u.name)}, ${esc(u.phone)}<br>${esc(u.addr)}</p></div>`;
+const listText=(e,d)=>`${e.name}, ${DAYS[d]}\n`+Object.keys(SLOTS).map(k=>`\n${SLOTS[k]}\n`+(jobs(e.id,d,k).map((u,i)=>`${i+1}. ${u.num} ${u.car} (${VEH[u.vehicle]||"Car"}, ${plan(u).name}), ${u.addr}, ${u.phone}`).join("\n")||"No vehicles")).join("\n");
+const pick=(u,key,none)=>`<select data-assign="${key}" data-user="${u.id}"><option value="">${none}</option>${db.staff.filter(e=>e.loc===u.loc).map(e=>`<option value="${e.id}" ${u[key]==e.id?"selected":""}>${esc(e.name)}</option>`).join("")}</select>`;
+const adm={
+sum:()=>{const revenue=db.users.filter(u=>u.paid).reduce((a,u)=>a+plan(u).price,0),cost=db.staff.reduce((a,e)=>a+e.salary+OTHER,0);
+return `<div class="card"><h2>This month</h2>${[["Customers",db.users.length],["Employees",db.staff.length],["Payments received","₹"+revenue],["Salary + expenses","₹"+cost],["Profit so far","₹"+(revenue-cost)]].map(([k,v])=>`<div class="row"><span>${k}</span><b>${v}</b></div>`).join("")}</div>
+<div class="card"><h2>Locations</h2>${err?`<p class="bad" role="alert">${err}</p>`:""}${db.locs.map(l=>`<div class="job">${edit===l.id?`<label>New name<input id="rn" maxlength="40" value="${esc(l.name)}"></label><div class="row"><button class="alt" data-save="${l.id}">Save name</button><button class="alt" data-cancel="1">Cancel</button></div>`:`<b>${esc(l.name)}${l.open?"":" (closed)"}</b>`}<div class="row"><button class="alt" data-ren="${l.id}">Rename</button><button class="alt" data-tog="${l.id}">${l.open?"Close":"Open"}</button><button class="alt" data-del="${l.id}">Remove</button></div></div>`).join("")}
+<label>New location name<input id="newloc" maxlength="40"></label><button id="add">Add location</button></div>
+<form class="card" id="chpass" novalidate><h2>Change admin password</h2><label>New password<input id="npass" type="password" maxlength="60" autocomplete="new-password"></label><p role="alert"></p><button>Save password</button></form>`},
+work:()=>{const loose=db.users.filter(u=>washesOn(u,day)?!(day===0?u.sun:u.emp):false);
+return `<div class="sub">${[1,2,3,4,5,6,0].map(d=>`<button class="alt" data-day="${d}" aria-pressed="${day===d}">${DAYS[d]}</button>`).join("")}</div>
+
+${loose.length?`<p class="bad">${loose.length} vehicle(s) not assigned yet. Assign them under Customers.</p>`:""}
+${db.staff.map(e=>`<div class="card"><div class="row"><h2>${esc(e.name)}</h2><button class="alt" data-copy="${e.id}">Copy list</button></div>${Object.keys(SLOTS).map(k=>`<b class="mut">${SLOTS[k]} (${jobs(e.id,day,k).length} vehicles, ${mins(jobs(e.id,day,k))}/${SLOTMIN} min)</b>${jobs(e.id,day,k).map(jobRow).join("")||`<p class="mut">No vehicles</p>`}`).join("")}<textarea id="t${e.id}" rows="8" readonly hidden></textarea></div>`).join("")||`<div class="card"><p>Add your first employee under Staff.</p></div>`}`},
+staff:()=>`<form class="card" id="hire"><h2>Hire employee</h2><label>Name<input id="ename" required maxlength="40"></label><label>Mobile number<input id="ephone" inputmode="numeric" required pattern="[6-9][0-9]{9}"></label><label>Monthly salary (₹)<input id="esal" type="number" min="0" required value="${SALARY}"></label><label>Location<select id="eloc">${db.locs.map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join("")}</select></label><button>Add employee</button></form>
+${db.staff.map(e=>`<div class="card"><h2>${esc(e.name)}</h2><p class="mut">${esc(e.phone)}<br>₹${e.salary} a month, ${esc(db.locs.find(l=>l.id===e.loc).name)}<br>${db.users.filter(u=>u.emp==e.id).length} weekday vehicles, ${db.users.filter(u=>u.sun==e.id).length} Sunday vehicles</p><button class="alt" data-fire="${e.id}">Remove</button></div>`).join("")}`,
+cust:()=>{const pages=Math.max(1,Math.ceil(db.users.length/SIZE));page=Math.min(page,pages);
+return `${err?`<p class="bad" role="alert">${err}</p>`:""}${db.users.slice((page-1)*SIZE,page*SIZE).map(u=>{const o=shown===u.id;
+return `<div class="card slim"><button class="head" data-cust="${u.id}" aria-expanded="${o}"><span><b>${esc(u.num)}</b><small>${esc(u.name)}</small></span><span class="${u.paid?"ok":"bad"}">${u.paid?"Paid":"Due"} ${o?"▴":"▾"}</span></button>
+${o?`<p class="mut">${VEH[u.vehicle]||"Car"}, ${esc(u.car)}, ${esc(u.phone)}<br>${esc(u.addr)}<br>${plan(u).name}, ₹${plan(u).price}<br>${dayNames(u.days)}, ${SLOTS[u.slot]}</p><label>Washer${pick(u,"emp","Not assigned")}</label>${u.days.includes(0)?`<label>Sunday washer${pick(u,"sun","Not assigned")}</label>`:""}<button class="alt" data-pay="${u.id}">${u.paid?"Paid ✓":"Mark as paid"}</button><label>Forgot PIN? Set a new 4 digit PIN<input id="newpin" inputmode="numeric" maxlength="4"></label><button class="alt" data-pin="${u.id}">Set new PIN</button>`:""}</div>`}).join("")||`<div class="card"><p>No customers yet.</p></div>`}
+${pages>1?`<div class="row"><button class="alt" data-page="${page-1}" ${page===1?"disabled":""}>Previous</button><span class="mut">Page ${page} of ${pages}, ${db.users.length} customers</span><button class="alt" data-page="${page+1}" ${page===pages?"disabled":""}>Next</button></div>`:""}`}
+};
+const picked=()=>[...document.querySelectorAll("[name=day]:checked")].map(c=>+c.value);
+function seat(){const f=document.getElementById("seat");if(!f)return;const l=db.locs.find(l=>l.id==loc.value);if(!l)return;const days=picked();if(days.length<3){f.textContent=days.length+" of 3 days selected";f.className="mut";return}const n=left(l,days,slot.value,chosen);f.textContent=n>0?n+" seats available":"This slot is full, pick another";f.className=n>0?"ok":"bad"}
+function showStep(){document.querySelectorAll("fieldset").forEach(f=>f.hidden=f.dataset.step!=step);s2.className=step>1?"on":"";s3.className=step>2?"on":"";back.hidden=step===1;next.textContent=step===3?"Confirm booking":"Continue"}
+function draw(){step=1;app.innerHTML=`<header class="top"><span class="brand"><span class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="48" height="48" role="img" aria-label="ShineAtDoor logo"><rect width="64" height="64" rx="16" fill="#1257e0"/><g transform="translate(2 -3) scale(.92)"><path fill="#fff" d="M25 50v-8q1-4 7-5l4-1 6-7q2-2 4-2h6q3 0 5 2l4 7q3 1 3 5v9z"/><path fill="#1257e0" d="M40 36l5-5h3v5zM50 31h3l3 5h-6z"/><g fill="#0c1b3a" stroke="#fff" stroke-width="2"><circle cx="34" cy="50" r="5"/><circle cx="55" cy="50" r="5"/></g><g fill="#ffc93c"><circle cx="11" cy="28" r="5"/><path d="M6 36q5-4 10 0l1 11h-3l-1 9h-3l-.5-8-.5 8H6l-.5-9H5z"/></g><path d="M12 39l8 3" stroke="#ffc93c" stroke-width="3.5" stroke-linecap="round"/><path d="M18 41l8-3" stroke="#0c1b3a" stroke-width="3" stroke-linecap="round"/><path d="M27 37l12-9M27.5 38l13-4M27.500 39.500l11 1" stroke="#8fd3ff" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 2.500" fill="none"/><g fill="#fff" stroke="#8fd3ff" stroke-width="1"><circle cx="39" cy="31" r="3.500"/><circle cx="44" cy="27" r="4"/><circle cx="49" cy="26" r="2.800"/><circle cx="37" cy="36" r="3"/><circle cx="42" cy="36" r="2.200"/></g><path d="M6 59h52" stroke="#8fd3ff" stroke-width="2.500" stroke-linecap="round"/></g></svg></span>ShineAtDoor</span></header>`+views[tab]();
+nav.innerHTML=[["plan","Home","home"],["join","Book","cal"],["me",db.me?"My plan":"Login","user"],["admin","Admin","gear"]].map(([k,v,i])=>`<button data-go="${k}" ${k===tab?'aria-current="page"':""}>${icon(i)}${v}</button>`).join("");seat()}
+const app=document.getElementById("app"),nav=document.getElementById("nav");
+document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+const name=(document.getElementById("newloc")||{}).value?.trim();
+if(d.retry)return sync();
+if(b.id==="back"){step--;showStep();return}
+if(d.plan){chosen=d.plan;tab="join";msg="";draw();scrollTo(0,0);return}
+if(d.go){const leaving=d.go!=="admin"&&adminToken;if(d.go!=="admin"){unlocked=false;adminToken=null}tab=d.go;msg="";err="";scrollTo(0,0);if(leaving||tab!=="admin")return sync();return draw()}
+if(d.sub){sub=d.sub;err="";page=1;shown=null;return sync()}
+if(d.day){day=+d.day;return draw()}
+if(d.out){try{await api("app_logout",{p_token:userToken})}catch(e){}setUser(null);return sync()}
+if(d.lock){try{await api("app_logout",{p_token:adminToken})}catch(e){}adminToken=null;unlocked=false;return sync()}
+if(d.cust){shown=shown===+d.cust?null:+d.cust;err="";return draw()}
+if(d.page){page=+d.page;shown=null;err="";scrollTo(0,0);return draw()}
+if(d.copy){const t=document.getElementById("t"+d.copy),x=listText(emp(d.copy),day),show=()=>{t.hidden=false;t.value=x;t.select()};
+try{navigator.clipboard.writeText(x).then(()=>b.textContent="Copied",show)}catch(e){show()}return}
+if((d.del||d.fire)&&!b.dataset.sure){b.dataset.sure=1;b.textContent="Tap again to remove";return}
+if(d.del)return act("del_loc",{id:+d.del});
+if(d.fire)return act("fire",{id:+d.fire});
+if(d.tog)return act("toggle_loc",{id:+d.tog});
+if(d.ren){edit=+d.ren;draw();rn.focus();rn.select();return}
+if(d.save){const v=rn.value.trim();if(!v)return rn.focus();edit=null;return act("rename_loc",{id:+d.save,name:v})}
+if(d.cancel){edit=null;return draw()}
+if(b.id==="add"){if(!name)return newloc.focus();return act("add_loc",{name})}
+if(d.pay)return act("pay",{id:+d.pay});
+if(d.pin){const v=newpin.value.trim();if(!/^[0-9]{4}$/.test(v))return newpin.focus();await act("reset_pin",{id:+d.pin,pin:v});return}});
+document.addEventListener("change",e=>{if(e.target.name==="day"){if(picked().length>3)e.target.checked=false;document.querySelector("[role=alert]").textContent="";seat();return}
+if(e.target.id==="vehicle"){const two=e.target.value!=="car";if(!!PLANS[chosen].two!==two)chosen=two?"bwater":"water";document.getElementById("plan").innerHTML=planOpts(two);total.textContent="₹"+PLANS[chosen].price;seat();return}
+if(e.target.id==="plan"){chosen=e.target.value;total.textContent="₹"+PLANS[chosen].price;seat();return}
+const k=e.target.dataset.assign;if(!k)return seat();
+act("assign",{id:+e.target.dataset.user,emp:e.target.value,key:k})});
+document.addEventListener("submit",async e=>{e.preventDefault();if(busy)return;const f=e.target,v=i=>document.getElementById(i).value.trim();
+const al=f.querySelector("[role=alert]"),fail=t=>{al.textContent=t};
+const run=async job=>{busy=true;try{await job()}catch(x){if(al)fail(offline)}busy=false};
+if(f.id==="login")return run(async()=>{const r=await api("app_login",{p_phone:v("lphone"),p_pin:v("lpin")});if(r.error)return fail(r.error);setUser(r.token);await sync()});
+if(f.id==="gate")return run(async()=>{const r=await api("admin_login",{p_pass:document.getElementById("apass").value});if(r.error)return fail(r.error);adminToken=r.token;await sync()});
+if(f.id==="chpass")return run(async()=>{const r=await api("admin_action",{p_token:adminToken,p_act:"password",p:{pass:document.getElementById("npass").value}});
+if(r.error){al.className="bad";return fail(r.error)}f.reset();al.className="ok";fail("Password changed.")});
+if(f.id==="hire"){if(!v("ename")||!v("eloc")||!f.checkValidity())return f.reportValidity();
+return run(()=>act("hire",{name:v("ename"),phone:v("ephone"),salary:+v("esal"),loc:+v("eloc")}))}
+const l=db.locs.find(l=>l.id==v("loc"));
+for(const i of f.querySelectorAll(`[data-step="${step}"] input`))if(!i.value.trim()||!i.checkValidity())return fail(i.id==="pin"?"PIN must be 4 digits.":i.id==="phone"?"Enter a valid 10 digit mobile number.":"Fill in all fields."),i.focus();
+al.textContent="";if(step<3){step++;showStep();return}
+if(!l)return fail("No location is open right now.");
+if(["name","addr","car","num"].some(i=>!v(i)))return fail("Fill in all fields.");
+if(picked().length!==3)return fail("Choose exactly 3 days.");
+return run(async()=>{const r=await api("app_register",{p:{name:v("name"),phone:v("phone"),pin:v("pin"),loc:l.id,addr:v("addr"),car:v("car"),num:v("num"),days:picked(),slot:v("slot"),vehicle:v("vehicle"),plan:v("plan")}});
+if(r.error)return fail(r.error);setUser(r.token);tab="me";await sync();scrollTo(0,0)})});
+app.innerHTML=`<p class="mut">Loading...</p>`;sync();
+</script>
+
+</body>
+</html>
